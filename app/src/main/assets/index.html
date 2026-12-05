@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deogratias Boda</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#172033}
+header{background:#087b45;color:white;padding:25px 20px;border-radius:0 0 25px 25px}
+header h1{margin:0;font-size:25px}
+header p{margin-bottom:0}
+main{padding:18px}
+.card{background:white;padding:20px;border-radius:16px;margin-bottom:17px;box-shadow:0 3px 12px #0000000c}
+h2{font-size:19px;margin-top:0}
+label{display:block;font-weight:bold;margin:14px 0 7px}
+input{width:100%;padding:14px;border:1px solid #ccd5df;border-radius:10px;font-size:16px}
+button{width:100%;padding:15px;border:0;border-radius:10px;background:#087b45;color:white;font-size:16px;font-weight:bold;margin-top:15px}
+.secondary{background:#e9f5ee;color:#087b45}
+.map{height:140px;background:#e5eee8;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;color:#087b45;padding:15px}
+.info{line-height:1.9}
+footer{text-align:center;padding:20px;color:#667085;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>🏍️ Deogratias Boda</h1>
+<p>Safari yako, huduma yetu.</p>
+<p>Huduma ya usafiri Arusha na maeneo jirani</p>
+</header>
+
+<main>
+<div class="card">
+<h2>Omba Boda</h2>
+
+<label>Mahali ulipo (Pickup)</label>
+<input id="pickup" placeholder="Andika ulipo">
+
+<label>Unakoenda (Destination)</label>
+<input id="destination" placeholder="Andika unakoenda">
+
+<div class="map">
+<div>📍 Ramani ya safari<br>Arusha na maeneo jirani</div>
+</div>
+
+<button onclick="requestRide()">OMBA BODA</button>
+<p id="message"></p>
+</div>
+
+<div class="card">
+<h2>Huduma Zetu</h2>
+<div class="info">
+🏍️ Usafiri wa haraka<br>
+🕒 Huduma saa 24<br>
+📍 Arusha mjini na maeneo jirani<br>
+🤝 Huduma ya kuaminika
+</div>
+</div>
+
+<div class="card">
+<h2>Wasiliana na Dereva</h2>
+<p>Deogratias Massawe</p>
+<p>Simu: 0682807799</p>
+<button class="secondary" onclick="location.href='tel:0682807799'">PIGA SIMU</button>
+</div>
+</main>
+
+<footer>© 2026 Deogratias Boda</footer>
+
+<script>
+function requestRide(){
+const pickup=document.getElementById('pickup').value.trim();
+const destination=document.getElementById('destination').value.trim();
+const message=document.getElementById('message');
+
+if(!pickup || !destination){
+message.textContent="Tafadhali jaza mahali ulipo na unakoenda.";
+return;
+}
+
+const text="Habari Deogratias, naomba boda.%0A"+
+"Mahali nilipo: "+encodeURIComponent(pickup)+
+"%0AUnakoenda: "+encodeURIComponent(destination);
+
+location.href="https://wa.me/255682807799?text="+text;
+}
+</script>
+</body>
+</html>
