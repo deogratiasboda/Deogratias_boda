@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deogratias Boda</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f2f6ff;color:#14213d}
+header{background:#075de8;color:white;padding:28px 20px;border-radius:0 0 25px 25px}
+header h1{font-size:25px;margin:0}
+header p{margin-bottom:0}
+main{padding:18px;max-width:550px;margin:auto}
+.card{background:white;padding:18px;border-radius:17px;margin-bottom:16px}
+h2{font-size:19px;margin-top:0}
+label{display:block;font-weight:bold;font-size:14px;margin:13px 0 7px}
+input{width:100%;padding:14px;border:1px solid #d5dfef;border-radius:10px;font-size:16px}
+button{width:100%;padding:15px;border:0;border-radius:11px;background:#075de8;color:white;font-size:16px;font-weight:bold;margin-top:14px}
+.secondary{background:#e8f1ff;color:#075de8}
+.map{height:130px;background:#e4f0df;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;color:#45617e;margin-top:15px}
+.price{font-size:23px;color:#075de8;font-weight:bold}
+small{color:#66758d;line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+<h1>🛵 Deogratias Boda</h1>
+<p>Safari yako, huduma yetu.</p>
+</header>
+<main>
+<div class="card">
+<h2>Omba safari</h2>
+<label>Mahali pa kukuchukua</label>
+<input id="pickup" placeholder="Mfano: Kisongo, Arusha">
+<label>Unapoenda</label>
+<input id="destination" placeholder="Andika unakoenda">
+<div class="map">Ramani ya safari<br>Itapatikana kwenye toleo la mtandaoni</div>
+<label>Makadirio ya nauli</label>
+<div class="price">Itathibitishwa</div>
+<small>Nauli halisi itathibitishwa baada ya kuunganisha mfumo wa ramani.</small>
+<button onclick="book()">OMBA BODA</button>
+<button class="secondary" onclick="location.href='tel:0682807799'">PIGA SIMU</button>
+</div>
+<div class="card">
+<h2>Huduma zetu</h2>
+<p>📍 Arusha mjini na maeneo jirani</p>
+<p>🕒 Tunapatikana saa 24</p>
+<p>🏍️ Dereva: Deogratias Massawe</p>
+</div>
+</main>
+<script>
+function book(){
+let p=document.getElementById('pickup').value.trim();
+let d=document.getElementById('destination').value.trim();
+if(!p||!d){
+alert('Tafadhali jaza sehemu zote mbili.');
+return;
+}
+alert('Asante! Hii ni demo. Kwa sasa piga simu 0682807799 kuthibitisha safari.');
+}
+</script>
+</body>
+</html>
