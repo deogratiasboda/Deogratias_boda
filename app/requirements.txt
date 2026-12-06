@@ -6,3 +6,4 @@ psycopg[binary]
 channels
 channels-redis
 djangorestframework
+djangorestframework-simplejwt
