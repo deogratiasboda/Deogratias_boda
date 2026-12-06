@@ -130,7 +130,7 @@ class DriverLocationUpdateView(APIView):
         )
 
         serializer.is_valid(raise_exception=True)
-        serializer.save(driver=request.user)
+        serializer.save()
 
         return Response({
             "message": "Taarifa za GPS zimehifadhiwa.",
