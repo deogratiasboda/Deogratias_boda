@@ -42,9 +42,12 @@ class Ride(models.Model):
         max_digits=10, decimal_places=7, null=True, blank=True
     )
 
-    distance_km = models.DecimalField(
+        distance_km = models.DecimalField(
         max_digits=8, decimal_places=2, default=0
     )
+
+    FARE_PER_KM = 1500
+
     fare_tzs = models.PositiveIntegerField(default=0)
 
     status = models.CharField(
