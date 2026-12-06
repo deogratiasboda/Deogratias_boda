@@ -78,6 +78,27 @@ class Ride(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+        def save(self, *args, **kwargs):
+        coordinates_exist = (
+            self.pickup_latitude is not None
+            and self.pickup_longitude is not None
+            and self.destination_latitude is not None
+            and self.destination_longitude is not None
+        )
+
+        if coordinates_exist:
+            distance = calculate_distance_km(
+                self.pickup_latitude,
+                self.pickup_longitude,
+                self.destination_latitude,
+                self.destination_longitude
+            )
+
+            self.distance_km = distance
+            self.fare_tzs = round(distance * self.FARE_PER_KM)
+
+        super().save(*args, **kwargs)
+
     def __str__(self):
         return f"Safari #{self.id} - {self.status}"
 class DriverLocation(models.Model):
