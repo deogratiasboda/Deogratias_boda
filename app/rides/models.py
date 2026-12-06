@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from math import radians, sin, cos, sqrt, atan2
 
 
 class Ride(models.Model):
