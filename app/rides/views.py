@@ -132,3 +132,37 @@ class DriverLocationUpdateView(APIView):
             "longitude": serializer.data["longitude"],
             "tracking_enabled": serializer.data["tracking_enabled"],
         })
+class DriverTrackingControlView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        if request.user.role != "DRIVER":
+            raise PermissionDenied(
+                "Dereva pekee ndiye anayeruhusiwa."
+            )
+
+        enabled = request.data.get("tracking_enabled")
+
+        if not isinstance(enabled, bool):
+            return Response(
+                {"message": "Tuma true au false."},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        location, created = DriverLocation.objects.get_or_create(
+            driver=request.user,
+            defaults={
+                "latitude": 0,
+                "longitude": 0,
+                "tracking_enabled": enabled,
+            }
+        )
+
+        if not created:
+            location.tracking_enabled = enabled
+            location.save()
+
+        return Response({
+            "message": "Mipangilio ya GPS imebadilishwa.",
+            "tracking_enabled": location.tracking_enabled,
+        })
