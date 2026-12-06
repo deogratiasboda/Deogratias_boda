@@ -106,6 +106,7 @@ class RideCompleteView(APIView):
             "status": "COMPLETED"
         })
 class DriverLocationUpdateView(APIView):
+class DriverLocationUpdateView(APIView):
     permission_classes = [IsAuthenticated]
 
     def post(self, request):
@@ -117,6 +118,12 @@ class DriverLocationUpdateView(APIView):
         location = DriverLocation.objects.filter(
             driver=request.user
         ).first()
+
+        if not location or not location.tracking_enabled:
+            return Response(
+                {"message": "Washa GPS sharing kwanza."},
+                status=status.HTTP_403_FORBIDDEN
+            )
 
         serializer = DriverLocationSerializer(
             instance=location,
