@@ -4,8 +4,8 @@ from rest_framework.exceptions import PermissionDenied
 from rest_framework.views import APIView
 from rest_framework.response import Response
 
-from .models import Ride
-from .serializers import RideSerializer
+from .models import Ride, DriverLocation
+from .serializers import RideSerializer, DriverLocationSerializer
 
 
 class RideListCreateView(generics.ListCreateAPIView):
