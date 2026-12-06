@@ -77,8 +77,7 @@ class Ride(models.Model):
 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
-
-        def save(self, *args, **kwargs):
+    def save(self, *args, **kwargs):
         coordinates_exist = (
             self.pickup_latitude is not None
             and self.pickup_longitude is not None
