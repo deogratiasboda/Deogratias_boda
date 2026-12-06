@@ -58,3 +58,26 @@ class Ride(models.Model):
 
     def __str__(self):
         return f"Safari #{self.id} - {self.status}"
+class DriverLocation(models.Model):
+    driver = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="location"
+    )
+
+    latitude = models.DecimalField(
+        max_digits=10,
+        decimal_places=7
+    )
+
+    longitude = models.DecimalField(
+        max_digits=10,
+        decimal_places=7
+    )
+
+    tracking_enabled = models.BooleanField(default=False)
+
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"Eneo la dereva: {self.driver.username}"
