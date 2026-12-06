@@ -173,3 +173,45 @@ class DriverTrackingControlView(APIView):
             "message": "Mipangilio ya GPS imebadilishwa.",
             "tracking_enabled": location.tracking_enabled,
         })
+class CustomerTrackDriverView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, ride_id):
+        if request.user.role != "CUSTOMER":
+            raise PermissionDenied(
+                "Huduma hii ni ya mteja pekee."
+            )
+
+        ride = Ride.objects.filter(
+            id=ride_id,
+            customer=request.user,
+            status__in=[
+                Ride.Status.ACCEPTED,
+                Ride.Status.ONGOING,
+            ]
+        ).first()
+
+        if not ride or not ride.driver:
+            return Response(
+                {"message": "Hakuna dereva aliyepangiwa safari hii."},
+                status=status.HTTP_404_NOT_FOUND
+            )
+
+        location = DriverLocation.objects.filter(
+            driver=ride.driver,
+            tracking_enabled=True
+        ).first()
+
+        if not location:
+            return Response(
+                {"message": "Eneo la dereva halipatikani kwa sasa."},
+                status=status.HTTP_404_NOT_FOUND
+            )
+
+        return Response({
+            "ride_id": ride.id,
+            "driver": ride.driver.username,
+            "latitude": location.latitude,
+            "longitude": location.longitude,
+            "updated_at": location.updated_at,
+        })
