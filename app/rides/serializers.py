@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Ride
+from .models import Ride, DriverLocation
 
 
 class RideSerializer(serializers.ModelSerializer):
@@ -26,3 +26,16 @@ class RideSerializer(serializers.ModelSerializer):
             "status",
             "created_at",
         ]
+
+
+class DriverLocationSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = DriverLocation
+        fields = [
+            "latitude",
+            "longitude",
+            "tracking_enabled",
+            "updated_at",
+        ]
+        read_only_fields = ["updated_at"]
