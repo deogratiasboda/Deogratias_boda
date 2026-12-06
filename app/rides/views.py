@@ -1,6 +1,8 @@
-from rest_framework import generics
+from rest_framework import generics, status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.exceptions import PermissionDenied
+from rest_framework.views import APIView
+from rest_framework.response import Response
 
 from .models import Ride
 from .serializers import RideSerializer
@@ -30,3 +32,34 @@ class RideListCreateView(generics.ListCreateAPIView):
             )
 
         serializer.save(customer=self.request.user)
+
+
+class RideAcceptView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, ride_id):
+        if request.user.role != "DRIVER":
+            raise PermissionDenied(
+                "Dereva pekee ndiye anayeweza kukubali safari."
+            )
+
+        updated = Ride.objects.filter(
+            id=ride_id,
+            status=Ride.Status.PENDING,
+            driver__isnull=True
+        ).update(
+            driver=request.user,
+            status=Ride.Status.ACCEPTED
+        )
+
+        if updated == 0:
+            return Response(
+                {"message": "Safari hii haipatikani tena."},
+                status=status.HTTP_409_CONFLICT
+            )
+
+        return Response({
+            "message": "Umeikubali safari!",
+            "ride_id": ride_id,
+            "status": "ACCEPTED"
+        })
