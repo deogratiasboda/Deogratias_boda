@@ -61,7 +61,7 @@ class Ride(models.Model):
     destination_longitude = models.DecimalField(
         max_digits=10, decimal_places=7, null=True, blank=True
     ) 
-distance_km = models.DecimalField(
+    distance_km = models.DecimalField(
         max_digits=8, decimal_places=2, default=0
     )
 
