@@ -1,6 +1,19 @@
-from django.urls import path
-from .views import RideListCreateView
+from django.contrib import admin
+from django.urls import path, include
+from django.http import JsonResponse
+
+
+def home(request):
+    return JsonResponse({
+        "app": "Deogratias Boda",
+        "status": "online",
+        "message": "Karibu kwenye mfumo wa Deogratias Boda!"
+    })
+
 
 urlpatterns = [
-    path("", RideListCreateView.as_view(), name="ride-list-create"),
+    path("", home, name="home"),
+    path("admin/", admin.site.urls),
+    path("api/health/", home, name="health"),
+    path("api/rides/", include("rides.urls")),
 ]
