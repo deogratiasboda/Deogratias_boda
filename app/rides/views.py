@@ -106,7 +106,6 @@ class RideCompleteView(APIView):
             "status": "COMPLETED"
         })
 class DriverLocationUpdateView(APIView):
-class DriverLocationUpdateView(APIView):
     permission_classes = [IsAuthenticated]
 
     def post(self, request):
