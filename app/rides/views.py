@@ -84,3 +84,24 @@ class RideStartView(APIView):
             "ride_id": ride_id,
             "status": "ONGOING"
         })
+class RideCompleteView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, ride_id):
+        updated = Ride.objects.filter(
+            id=ride_id,
+            driver=request.user,
+            status=Ride.Status.ONGOING
+        ).update(status=Ride.Status.COMPLETED)
+
+        if updated == 0:
+            return Response(
+                {"message": "Safari hii haiwezi kukamilishwa."},
+                status=status.HTTP_409_CONFLICT
+            )
+
+        return Response({
+            "message": "Safari imekamilika!",
+            "ride_id": ride_id,
+            "status": "COMPLETED"
+        })
