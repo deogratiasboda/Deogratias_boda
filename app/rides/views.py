@@ -105,3 +105,30 @@ class RideCompleteView(APIView):
             "ride_id": ride_id,
             "status": "COMPLETED"
         })
+class DriverLocationUpdateView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        if request.user.role != "DRIVER":
+            raise PermissionDenied(
+                "Dereva pekee ndiye anayeruhusiwa kutuma eneo."
+            )
+
+        location = DriverLocation.objects.filter(
+            driver=request.user
+        ).first()
+
+        serializer = DriverLocationSerializer(
+            instance=location,
+            data=request.data
+        )
+
+        serializer.is_valid(raise_exception=True)
+        serializer.save(driver=request.user)
+
+        return Response({
+            "message": "Taarifa za GPS zimehifadhiwa.",
+            "latitude": serializer.data["latitude"],
+            "longitude": serializer.data["longitude"],
+            "tracking_enabled": serializer.data["tracking_enabled"],
+        })
