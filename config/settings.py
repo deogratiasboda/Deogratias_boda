@@ -8,7 +8,7 @@ SECRET_KEY = os.environ.get(
     "dev-only-change-this-secret-key"
 )
 
-DEBUG = os.environ.get("DEBUG", "True") == "True"
+DEBUG = os.environ.get("DEBUG", "False") == "True"
 
 ALLOWED_HOSTS = [
     "localhost",
