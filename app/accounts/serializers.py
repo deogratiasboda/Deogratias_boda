@@ -18,6 +18,13 @@ class RegisterSerializer(serializers.ModelSerializer):
         ]
         read_only_fields = ["id"]
 
+    def validate_role(self, value):
+        if value not in ["CUSTOMER", "DRIVER"]:
+            raise serializers.ValidationError(
+                "Aina ya akaunti si sahihi."
+            )
+        return value
+
     def create(self, validated_data):
         password = validated_data.pop("password")
         user = User(**validated_data)
