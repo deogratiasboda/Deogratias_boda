@@ -38,4 +38,4 @@ class DriverLocationSerializer(serializers.ModelSerializer):
             "tracking_enabled",
             "updated_at",
         ]
-        read_only_fields = ["updated_at"]
+        read_only_fields = ["updated_at", "tracking_enabled"]
