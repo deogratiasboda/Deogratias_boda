@@ -4,6 +4,7 @@ from .views import (
     RideAcceptView,
     RideStartView,
     RideCompleteView,
+    DriverLocationUpdateView,
 )
 
 urlpatterns = [
@@ -11,4 +12,5 @@ urlpatterns = [
     path("<int:ride_id>/accept/", RideAcceptView.as_view(), name="ride-accept"),
     path("<int:ride_id>/start/", RideStartView.as_view(), name="ride-start"),
     path("<int:ride_id>/complete/", RideCompleteView.as_view(), name="ride-complete"),
+    path("location/update/", DriverLocationUpdateView.as_view(), name="location-update"),
 ]
