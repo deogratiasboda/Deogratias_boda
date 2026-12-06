@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Ride
+from .models import Ride, DriverLocation
 
 
 @admin.register(Ride)
@@ -21,3 +21,16 @@ class RideAdmin(admin.ModelAdmin):
         "destination",
         "customer__username",
     )
+
+
+@admin.register(DriverLocation)
+class DriverLocationAdmin(admin.ModelAdmin):
+    list_display = (
+        "driver",
+        "latitude",
+        "longitude",
+        "tracking_enabled",
+        "updated_at",
+    )
+
+    list_filter = ("tracking_enabled",)
