@@ -63,3 +63,24 @@ class RideAcceptView(APIView):
             "ride_id": ride_id,
             "status": "ACCEPTED"
         })
+class RideStartView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, ride_id):
+        updated = Ride.objects.filter(
+            id=ride_id,
+            driver=request.user,
+            status=Ride.Status.ACCEPTED
+        ).update(status=Ride.Status.ONGOING)
+
+        if updated == 0:
+            return Response(
+                {"message": "Safari hii haiwezi kuanzishwa."},
+                status=status.HTTP_409_CONFLICT
+            )
+
+        return Response({
+            "message": "Safari imeanza!",
+            "ride_id": ride_id,
+            "status": "ONGOING"
+        })
